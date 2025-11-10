@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}{{ asset.shop_name }} - BrandGenius AI{% endblock %}
+
+{% block content %}
+<div class="output-page">
+    <div class="output-header">
+        <h1>{{ asset.shop_name }}</h1>
+        <div class="output-tabs">
+            <button class="tab-btn active">Overview</button>
+            <button class="tab-btn">Social Post</button>
+            <button class="tab-btn">Logo</button>
+        </div>
+    </div>
+
+    <div class="output-grid">
+        <div class="output-preview">
+            <!-- UPDATED: Show generated image if available -->
+            <div class="video-preview">
+                {% if asset.image_url %}
+                    <img src="{{ asset.image_url }}" alt="{{ asset.shop_name }} brand image" style="width: 100%; height: auto; border-radius: 12px;">
+                {% else %}
+                    <i class="fas fa-file-alt" style="font-size: 64px; color: #667eea;"></i>
+                    <p style="margin-top: 20px;">{{ asset.type }}</p>
+                {% endif %}
+            </div>
+            <div class="preview-controls">
+                <span>{{ asset.industry }} - Version 1</span>
+                <div class="control-buttons">
+                    <button class="icon-btn" onclick="downloadText()"><i class="fas fa-download"></i></button>
+                    <button class="icon-btn" onclick="shareText()"><i class="fas fa-share-alt"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="output-details">
+            <div class="detail-section">
+                <h3>Slogan</h3>
+                <p id="slogan-text">{{ asset.slogan }}</p>
+                <button class="copy-btn" onclick="copyText('slogan-text')"><i class="fas fa-copy"></i></button>
+            </div>
+
+            <div class="detail-section">
+                <h3>Brand Description</h3>
+                <p id="brand-text">{{ asset.ad_text }}</p>
+                <button class="copy-btn" onclick="copyText('brand-text')"><i class="fas fa-copy"></i></button>
+            </div>
+
+            <div class="detail-section">
+                <h3>Keywords</h3>
+                <div class="keywords">
+                    <span class="keyword-tag">{{ asset.industry }}</span>
+                    <span class="keyword-tag">Premium</span>
+                    <span class="keyword-tag">Quality</span>
+                    <span class="keyword-tag">Professional</span>
+                </div>
+                <button class="copy-btn" onclick="copyKeywords()"><i class="fas fa-copy"></i></button>
+            </div>
+
+            <div class="detail-section">
+                <h3>Color Palette</h3>
+                <div class="color-palette">
+                    <div class="color-swatch" style="background: #F5F5F5" title="#F5F5F5"></div>
+                    <div class="color-swatch" style="background: #D4A5A5" title="#D4A5A5"></div>
+                    <div class="color-swatch" style="background: #B8956A" title="#B8956A"></div>
+                    <div class="color-swatch" style="background: #8B7355" title="#8B7355"></div>
+                    <div class="color-swatch" style="background: #5C4A42" title="#5C4A42"></div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary btn-full" onclick="regenerate()">
+                    <i class="fas fa-redo"></i> Regenerate
+                </button>
+                <button class="btn btn-primary btn-full" onclick="saveBrandKit()">
+                    <i class="fas fa-save"></i> Save Brand Kit
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyText(elementId) {
+    const text = document.getElementById(elementId).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Copied to clipboard!');
+    });
+}
+
+function copyKeywords() {
+    const keywords = Array.from(document.querySelectorAll('.keyword-tag'))
+        .map(tag => tag.textContent).join(', ');
+    navigator.clipboard.writeText(keywords).then(() => {
+        alert('Keywords copied!');
+    });
+}
+
+function downloadText() {
+    const text = document.getElementById('brand-text').textContent;
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '{{ asset.shop_name }}_description.txt';
+    a.click();
+}
+
+function shareText() {
+    alert('Share functionality coming soon!');
+}
+
+function regenerate() {
+    if (confirm('Regenerate this advertisement?')) {
+        window.location.href = '{{ url_for("index") }}';
+    }
+}
+
+function saveBrandKit() {
+    alert('Brand kit saved successfully!');
+}
+</script>
+{% endblock %}

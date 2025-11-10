@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Brand Identity - BrandGenius AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="generator-page">
+    <div class="generator-container">
+        <div class="generator-header">
+            <h1>Create Your Brand Identity</h1>
+            <p>Fill in the details below to generate your marketing materials.</p>
+        </div>
+
+        <form id="generatorForm" class="generator-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="shop_name">Shop Name</label>
+                    <input type="text" id="shop_name" name="shop_name" placeholder="e.g., QuantumLeap" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="slogan">Slogan (Optional)</label>
+                    <input type="text" id="slogan" name="slogan" placeholder="e.g., Innovate the Future">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="description">What does your business do?</label>
+                <textarea id="description" rows="3"
+                    placeholder="e.g., We sell cutting-edge smartphones and laptops"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="specialties">What makes you special?</label>
+                <textarea id="specialties" rows="3"
+                    placeholder="e.g., Expert staff, price matching, latest gadgets"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="target_audience">Describe Your Target Audience</label>
+                <textarea id="target_audience" name="target_audience" rows="4"
+                    placeholder="Describe your ideal customer in a few sentences. Who are they, what do they value?"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="reference_image">Upload a Reference Image</label>
+                <div class="file-upload" id="fileUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Drag & drop or <span class="browse-text">click to browse</span></p>
+                    <small>PNG, JPG, SVG up to 10MB</small>
+                    <input type="file" id="reference_image" accept="image/*">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="primary_color">Choose a Primary Color</label>
+                    <div class="color-input">
+                        <input type="color" id="primary_color" value="#4353EC">
+                        <input type="text" id="color_display" value="#4353EC" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="output_type">Select Output Type</label>
+                    <div class="tab-group">
+                        <button type="button" class="tab-btn" data-value="image">Image</button>
+                        <button type="button" class="tab-btn active" data-value="text">Text</button>
+                    </div>
+                    <input type="hidden" id="output_type" value="text">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large" id="generateBtn">
+                <span class="btn-text">Generate Assets</span>
+                <span class="btn-loader" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i> Generating...
+                </span>
+            </button>
+
+            <p class="form-footer">Powered by AI. Not branded. Watermark-free.</p>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/generator.js') }}"></script>
+</body>
+
+</html>

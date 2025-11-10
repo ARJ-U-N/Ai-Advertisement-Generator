@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade - BrandGenius AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="pricing-page">
+    <nav class="pricing-nav">
+        <div class="logo">
+            <i class="fas fa-rocket"></i>
+            <span>BrandAI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">Features</a>
+            <a href="#">Pricing</a>
+            <a href="#">Community</a>
+            <a href="#">Blog</a>
+        </div>
+        <div class="nav-actions">
+            <a href="#" class="btn btn-secondary">Get Started</a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Log In</a>
+        </div>
+    </nav>
+
+    <div class="pricing-container">
+        <div class="pricing-header">
+            <h1>Supercharge Your Brand</h1>
+            <p>Choose a plan to unlock your creative potential and generate stunning marketing materials in minutes.</p>
+            
+            <div class="billing-toggle">
+                <button class="toggle-btn active">Monthly</button>
+                <button class="toggle-btn">Annually <span class="badge">Save 20%</span></button>
+            </div>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <p class="plan-desc">For getting started and exploring.</p>
+                <div class="price">
+                    <span class="amount">$0</span>
+                    <span class="period">per month</span>
+                </div>
+                <button class="btn btn-secondary btn-full">Current Plan</button>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> 10 AI Generations per month</li>
+                    <li><i class="fas fa-check"></i> Basic template access</li>
+                    <li><i class="fas fa-check"></i> Community Support</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Pro</h3>
+                <p class="plan-desc">For professionals and growing teams.</p>
+                <div class="price">
+                    <span class="amount">$49</span>
+                    <span class="period">per month</span>
+                </div>
+                <button class="btn btn-primary btn-full">Upgrade to Pro</button>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Unlimited AI Generations</li>
+                    <li><i class="fas fa-check"></i> Full template library access</li>
+                    <li><i class="fas fa-check"></i> Team collaboration (3 seats)</li>
+                    <li><i class="fas fa-check"></i> Priority email support</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <p class="plan-desc">For large organizations with custom needs.</p>
+                <div class="price">
+                    <span class="amount">Custom</span>
+                </div>
+                <button class="btn btn-secondary btn-full">Contact Sales</button>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Everything in Pro</li>
+                    <li><i class="fas fa-check"></i> Custom brand controls</li>
+                    <li><i class="fas fa-check"></i> Dedicated account manager</li>
+                    <li><i class="fas fa-check"></i> Enterprise-grade security</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="trusted-by">
+            <p>Trusted by the world's most innovative companies</p>
+            <div class="company-logos">
+                <span>IVVI</span>
+                <span>HH</span>
+                <span>NV</span>
+                <span>IIOII</span>
+                <span>XV</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

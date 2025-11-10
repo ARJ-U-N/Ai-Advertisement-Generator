@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Asset History - BrandGenius AI{% endblock %}
+
+{% block content %}
+<div class="history-page">
+    <div class="page-header">
+        <h1>Asset History</h1>
+        <p>Browse, manage, and download your previously generated branding assets.</p>
+    </div>
+
+    <div class="filters-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search by name or keyword...">
+        </div>
+        <div class="filter-buttons">
+            <select class="filter-select">
+                <option>Brand Kit</option>
+                <option>All Kits</option>
+            </select>
+            <select class="filter-select">
+                <option>Asset Type</option>
+                <option>Text</option>
+                <option>Image</option>
+            </select>
+            <select class="filter-select">
+                <option>Date Range</option>
+                <option>Last 7 days</option>
+                <option>Last 30 days</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="assets-grid">
+        {% if assets %}
+            {% for asset in assets %}
+            <div class="asset-card" onclick="window.location.href='/output/{{ asset.id }}'">
+                <div class="asset-preview">
+                    {% if 'Project' in asset.type %}
+                        <i class="fas fa-cube" style="color: #5E9FE8"></i>
+                    {% elif 'Campaign' in asset.type %}
+                        <i class="fas fa-bullhorn" style="color: #FF6B81"></i>
+                    {% elif 'Banner' in asset.type %}
+                        <i class="fas fa-rectangle-ad" style="color: #FF9472"></i>
+                    {% elif 'Sale' in asset.type %}
+                        <i class="fas fa-tags" style="color: #FF7700"></i>
+                    {% elif 'Video' in asset.type %}
+                        <i class="fas fa-play-circle" style="color: #A8DADC"></i>
+                    {% elif 'Report' in asset.type %}
+                        <i class="fas fa-chart-bar" style="color: #457B9D"></i>
+                    {% else %}
+                        <i class="fas fa-file-alt"></i>
+                    {% endif %}
+                </div>
+                <div class="asset-info">
+                    <h4>{{ asset.shop_name }}</h4>
+                    <p>{{ asset.type }} • {{ asset.created_at }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state-full">
+                <i class="fas fa-history"></i>
+                <h3>No Assets Found</h3>
+                <p>Try different filters or create a new asset!</p>
+                <button class="btn btn-primary" onclick="window.location.href='{{ url_for('index') }}'">Generate New Asset ✨</button>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

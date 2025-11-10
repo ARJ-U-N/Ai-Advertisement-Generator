@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - BrandGenius AI{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Welcome back, Alex!</h1>
+        <p>Here's a quick look at your brand's performance.</p>
+    </div>
+
+    <section class="section">
+        <h2>Recent Activity</h2>
+        <div class="activity-grid">
+            {% if stats.recent_activity %}
+                {% for asset in stats.recent_activity %}
+                <div class="activity-card" onclick="window.location.href='/output/{{ asset.id }}'">
+                    <div class="activity-thumbnail">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <p>{{ asset.shop_name }}</p>
+                    <small>{{ asset.created_at }}</small>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-card">
+                    <i class="fas fa-image"></i>
+                    <p>NEW IN AUP</p>
+                </div>
+                <div class="empty-card">
+                    <i class="fas fa-file"></i>
+                    <p>Document</p>
+                </div>
+                <div class="empty-card">
+                    <i class="fas fa-palette"></i>
+                    <p>Design</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <div class="stats-row">
+        <div class="stats-card">
+            <h3>Brand Kits</h3>
+            <div class="stats-number">
+                <i class="fas fa-box"></i>
+                <span>{{ stats.total_kits or 3 }}</span>
+            </div>
+            <p>Brand Kits Available</p>
+            <div class="stats-actions">
+                <button class="btn btn-secondary">View All</button>
+                <button class="btn btn-primary" onclick="window.location.href='{{ url_for('index') }}'">Create New</button>
+            </div>
+        </div>
+
+        <div class="stats-card">
+            <h3>Usage Statistics</h3>
+            <canvas id="usageChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
